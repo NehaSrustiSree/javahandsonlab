@@ -1,0 +1,49 @@
+{
+  "info": {
+    "name": "Wipro TalentNext Student Microservices",
+    "description": "CRUD smoke requests for the Day 08 Student Service. Set baseUrl to http://localhost:8081.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8081" },
+    { "key": "studentId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Create student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentName\":\"Asha Rao\",\"email\":\"asha@example.com\",\"department\":\"Computer Science\"}"
+        },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "List students",
+      "request": { "method": "GET", "url": "{{baseUrl}}/students" }
+    },
+    {
+      "name": "Get student",
+      "request": { "method": "GET", "url": "{{baseUrl}}/students/{{studentId}}" }
+    },
+    {
+      "name": "Update student",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentName\":\"Asha Rao\",\"email\":\"asha@example.com\",\"department\":\"Data Science\"}"
+        },
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "Delete student",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/students/{{studentId}}" }
+    }
+  ]
+}

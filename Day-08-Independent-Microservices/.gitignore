@@ -1,0 +1,6 @@
+/student-service/target/
+/course-service/target/
+/marks-service/target/
+/student-service/data/
+/course-service/data/
+/marks-service/data/

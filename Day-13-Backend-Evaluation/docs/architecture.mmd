@@ -1,0 +1,15 @@
+flowchart LR
+  Client --> Gateway
+  Gateway --> Discovery
+  Gateway --> Student
+  Gateway --> Course
+  Gateway --> Marks
+  Student --> Discovery
+  Course --> Discovery
+  Marks --> Discovery
+  Student -->|registration event| Kafka
+  Kafka -->|student-events| Marks
+  Student --> StudentDB[(Student schema)]
+  Course --> CourseDB[(Course schema)]
+  Marks --> MarksDB[(Marks schema)]
+  Student -. Resilience4j protected request .-> Course

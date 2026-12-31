@@ -1,0 +1,55 @@
+{
+  "info": {
+    "name": "Java Backend Capstone",
+    "description": "JWT-protected capstone Student API requests. Set baseUrl to http://localhost:8085 and jwt to a demo token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{jwt}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8085" },
+    { "key": "studentId", "value": "1" },
+    { "key": "departmentId", "value": "1" },
+    { "key": "jwt", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Create department",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"departmentName\":\"Computer Science\"}" },
+        "url": "{{baseUrl}}/departments"
+      }
+    },
+    {
+      "name": "Register student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentName\":\"Asha Rao\",\"email\":\"asha@example.com\",\"marks\":91,\"departmentId\":{{departmentId}}}"
+        },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    { "name": "List students", "request": { "method": "GET", "url": "{{baseUrl}}/students" } },
+    { "name": "Get student", "request": { "method": "GET", "url": "{{baseUrl}}/students/{{studentId}}" } },
+    {
+      "name": "Update student",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentName\":\"Asha Rao\",\"email\":\"asha@example.com\",\"marks\":94,\"departmentId\":{{departmentId}}}"
+        },
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    { "name": "Delete student", "request": { "method": "DELETE", "url": "{{baseUrl}}/students/{{studentId}}" } }
+  ]
+}

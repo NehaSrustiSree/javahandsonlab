@@ -1,0 +1,12 @@
+flowchart LR
+  Client[React or Angular client] --> Gateway[Spring Cloud Gateway]
+  Gateway --> Eureka[Eureka Discovery Server]
+  Gateway --> Student[Student Service :8081]
+  Gateway --> Course[Course Service :8082]
+  Gateway --> Marks[Marks Service :8083]
+  Student --> StudentDB[(student_service_db)]
+  Course --> CourseDB[(course_service_db)]
+  Marks --> MarksDB[(marks_service_db)]
+  Student -->|OpenFeign protected by Resilience4j| Course
+  Student -->|StudentRegistered event| Kafka[(student-events)]
+  Kafka --> Marks
