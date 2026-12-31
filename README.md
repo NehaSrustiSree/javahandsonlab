@@ -42,3 +42,8 @@ mvn test
 ```
 
 The MockMvc integration test exercises create, list, retrieve, update, delete, and not-found behavior.
+
+## Next labs
+
+- [Day 02 — Spring Data JPA and MySQL](Day-02-Spring-Data-JPA/README.md)
+- [Day 03 — JPA Pagination, Relationships, and JPQL](Day-03-JPA-Advanced/README.md)
